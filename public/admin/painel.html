@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Admin - Manaçaí</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="admin-header">
+    <div>
+      <strong>Manaçaí Admin</strong>
+      <span>Controle do cardápio</span>
+    </div>
+    <nav>
+      <a href="/" target="_blank">Ver loja</a>
+      <button id="logoutBtn">Sair</button>
+    </nav>
+  </header>
+
+  <main class="admin-layout">
+    <section class="panel form-panel">
+      <h1 id="formTitle">Novo produto</h1>
+      <form id="productForm">
+        <input type="hidden" id="productId">
+        <label>Nome do produto</label>
+        <input type="text" id="name" required placeholder="Ex: Açaí 500ml">
+
+        <label>Descrição</label>
+        <textarea id="description" placeholder="Descreva o produto"></textarea>
+
+        <div class="row">
+          <div>
+            <label>Preço</label>
+            <input type="number" id="price" step="0.01" min="0" required placeholder="18.90">
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="category" required></select>
+          </div>
+        </div>
+
+        <label>Imagem do produto</label>
+        <input type="file" id="image" accept="image/png,image/jpeg,image/webp">
+
+        <div class="checks">
+          <label><input type="checkbox" id="active" checked> Produto disponível</label>
+          <label><input type="checkbox" id="featured"> Destaque</label>
+        </div>
+
+        <button type="submit" class="primary">Salvar produto</button>
+        <button type="button" class="secondary" id="clearBtn">Limpar formulário</button>
+        <span id="formMsg"></span>
+      </form>
+
+      <hr>
+      <h2>Nova categoria</h2>
+      <div class="inline-form">
+        <input type="text" id="newCategory" placeholder="Ex: Combos">
+        <button id="addCategoryBtn">Adicionar</button>
+      </div>
+
+      <hr>
+      <h2>Conta admin</h2>
+      <form id="accountForm" class="account-form">
+        <label>Usuário</label>
+        <input type="text" id="accountUsername" required placeholder="Novo usuário">
+
+        <label>Senha atual</label>
+        <input type="password" id="currentPassword" required placeholder="Digite a senha atual">
+
+        <label>Nova senha</label>
+        <input type="password" id="newPassword" required minlength="6" placeholder="Mínimo 6 caracteres">
+
+        <label>Confirmar nova senha</label>
+        <input type="password" id="confirmPassword" required minlength="6" placeholder="Repita a nova senha">
+
+        <button type="submit" class="primary">Atualizar acesso</button>
+        <small>Após alterar, você será desconectado para entrar com o novo acesso.</small>
+        <span id="accountMsg"></span>
+      </form>
+    </section>
+
+    <section class="panel list-panel">
+      <div class="list-title">
+        <h1>Produtos cadastrados</h1>
+        <input type="search" id="search" placeholder="Buscar produto...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Produto</th>
+              <th>Categoria</th>
+              <th>Preço</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="productsTable"></tbody>
+        </table>
+      </div>
+
+      <div class="audit-area">
+        <div class="metric-grid">
+          <div class="metric-card">
+            <span>Acessos registrados</span>
+            <strong id="accessTotal">0</strong>
+          </div>
+          <div class="metric-card">
+            <span>Acessos hoje</span>
+            <strong id="accessToday">0</strong>
+          </div>
+          <div class="metric-card">
+            <span>Visitantes únicos</span>
+            <strong id="accessUnique">0</strong>
+          </div>
+        </div>
+
+        <div class="audit-grid">
+          <section class="audit-box">
+            <div class="audit-title">
+              <h2>Auditoria de modificações</h2>
+              <button id="refreshAuditBtn">Atualizar</button>
+            </div>
+            <div id="auditList" class="log-list"></div>
+          </section>
+
+          <section class="audit-box">
+            <div class="audit-title">
+              <h2>Acessos ao site</h2>
+              <button id="refreshAccessBtn">Atualizar</button>
+            </div>
+            <div id="accessList" class="log-list"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="painel.js"></script>
+</body>
+</html>
